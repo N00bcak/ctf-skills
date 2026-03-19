@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Challenge Solver"
+  short_description: "CTF challenge triage and orchestration"
+  default_prompt: "Use $solve-challenge to triage this CTF bundle, keep an exhaustive list of plausible weaknesses and simple PoCs, choose the narrowest matching skill, and widen only when the evidence clearly spans multiple categories."
+policy:
+  allow_implicit_invocation: false

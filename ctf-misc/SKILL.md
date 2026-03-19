@@ -1,16 +1,31 @@
 ---
 name: ctf-misc
-description: Provides miscellaneous CTF challenge techniques. Use for encoding puzzles, RF/SDR signal processing, Python/bash jails, DNS exploitation, unicode steganography, floating-point tricks, QR codes, audio challenges, Z3 constraint solving, Kubernetes RBAC, WASM game patching, esoteric languages, game theory, commitment schemes, combinatorial games, or challenges that don't fit other categories.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch Skill
-metadata:
-  user-invocable: "false"
+description: Miscellaneous CTF challenge techniques. Use for encoding puzzles, RF and SDR signal processing, Python or bash jails, DNS exploitation, Unicode steganography, floating-point tricks, QR codes, audio challenges, Z3 constraint solving, Kubernetes RBAC, WASM game patching, esoteric languages, game theory, commitment schemes, combinatorial games, or challenges that do not fit other categories.
 ---
 
 # CTF Miscellaneous
 
 Quick reference for miscellaneous CTF challenges. Each technique has a one-liner here; see supporting files for full details.
+
+## Operating Mode
+
+- If the challenge clearly lives in encodings, jails, RF, DNS, game theory, or another cross-cutting niche covered here, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the category-native checks here before pivoting: layered decoding, jail escape constraints, protocol reconstruction, and puzzle-specific automation.
+- Break out only when the evidence points to a more specific domain, such as reverse engineering for a binary-backed game, crypto for a commitment scheme, or OSINT for platform metadata.
+- Common pivots: `ctf-reverse` for WASM or VM-backed challenges, `ctf-crypto` for mathematical or commitment components, and `ctf-osint` for public-platform artifacts.
+
+## Evidence-First Workflow
+
+- Start from the real artifacts: encoded blobs, jail filters, DNS transcripts, IQ captures, QR fragments, game states, and challenge-provided scripts.
+- Prefer shell-first inspection with `file`, `xxd`, `strings`, `python3`, `jq`, `sed`, `awk`, `sox`, and domain-specific tools like SDR or solver utilities when available.
+- Read the true challenge code, jail filter, or protocol rules whenever possible before choosing an attack.
+- Use challenge descriptions as hints, not as substitutes for the actual constraints and data.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and use only the ones that fit the real artifact, such as browser tools, reverse tools, or packet tools for the specific sub-problem.
+- Do not block on missing MCPs; most miscellaneous challenges can and should proceed from shell tooling and the raw artifacts.
+- Cross-check MCP output against the actual data, filters, bytecode, packets, or state transitions.
 
 ## Additional Resources
 
@@ -205,7 +220,7 @@ new_data = sha.extend(b'extension', b'original_message', len_secret, known_hash_
 
 ## Discord API Enumeration (0xFun 2026)
 
-Flags hidden in Discord metadata (roles, animated emoji, embeds). Invoke `/ctf-osint` for Discord API enumeration technique and code (see social-media.md in ctf-osint).
+Flags hidden in Discord metadata (roles, animated emoji, embeds). See `ctf-osint`, especially `social-media.md`, for the Discord API enumeration technique and code.
 
 ---
 

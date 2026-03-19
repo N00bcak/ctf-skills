@@ -1,16 +1,47 @@
 ---
 name: ctf-reverse
-description: Provides reverse engineering techniques for CTF challenges. Use when analyzing binaries, game clients, obfuscated code, esoteric languages, custom VMs, anti-debugging, WASM, .NET, APK (including Flutter/Dart AOT with Blutter), HarmonyOS HAP/ABC, Python bytecode, Go binaries, Rust binaries, Ghidra, GDB, radare2, Frida, angr, or extracting flags from compiled executables.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Reverse engineering techniques for CTF challenges. Use when analyzing binaries, game clients, obfuscated code, esoteric languages, custom VMs, anti-debugging, WASM, .NET, APKs including Flutter or Dart AOT, HarmonyOS HAP or ABC, Python bytecode, Go binaries, Rust binaries, Frida, angr, GDB, IDA, or compiled executables that hide the real logic.
 ---
 
 # CTF Reverse Engineering
 
 Quick reference for RE challenges. For detailed techniques, see supporting files.
+
+## Operating Mode
+
+- If the challenge evidence points to binaries, bytecode, WASM, packed samples, custom VMs, or hidden logic, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the reverse-native checks here before pulling in other domains: architecture triage, string recovery, control-flow mapping, decompilation, patch planning, and dynamic instrumentation when needed.
+- Break out only when the evidence directly shows another domain, such as an exploitable memory corruption bug, a cryptographic primitive, or a web-facing client/server boundary.
+- Common pivots: `ctf-pwn` for exploitation after vulnerability confirmation, `ctf-crypto` for custom ciphers and PRNGs, and `ctf-misc` for game or VM-specific puzzle logic.
+
+## Evidence-First Workflow
+
+- Start from the real target: binary headers, imports, sections, strings, disassembly, decompilation, runtime behavior, and any companion assets.
+- Prefer shell-first inspection with `file`, `strings`, `xxd`, `otool`, `lipo`, `objdump`, `nm`, debuggers, and decompilers over guessing from the prompt.
+- Read or decompile the actual binary whenever possible before choosing a solving strategy.
+- Validate every hypothesis against real control flow, data flow, or runtime state.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and prefer IDA Pro MCP first for disassembly, pseudocode, xrefs, renaming, type recovery, patch planning, and navigation.
+- MCP Server GDB is useful when runtime inspection is necessary, but it is optional.
+- Do not block on missing MCPs; fall back immediately to shell tools, direct disassembly, and local scripts.
+
+## Exhaustive Checks and Simple PoCs
+
+- Maintain an exhaustive list of plausible checks, bypasses, hidden paths, and weakness candidates suggested by the binary or bytecode.
+- Prefer simple PoCs first: patch a branch, hook a compare, dump a buffer, short-circuit a guard, or replay a minimal input that proves a hypothesis quickly.
+- Revisit the list whenever new control-flow, data-flow, or runtime evidence reveals another attack surface.
+- Do not stop after the first workable bypass if other low-effort validation paths remain unexplored.
+
+## Apple Silicon Notes
+
+- On Apple Silicon macOS, identify Mach-O vs ELF vs PE and x86, x86-64, arm64, or other architectures before attempting execution.
+- For x86 or Linux ELF targets, prefer IDA-driven static analysis first. Do not assume the sample can or should be run natively.
+- If the host is macOS, inspect `~/Documents/qemu` before creating a new VM and prefer reusing existing images or snapshots.
+- Use `qemu-user` or fuller virtualized environments only when runtime behavior is required to confirm a hypothesis, observe anti-analysis, or collect traces.
+- Keep QEMU sessions headless and interact through serial, SSH, monitor sockets, or other non-GUI channels.
+- Rosetta does not solve Linux ELF execution. If faithful runtime is unavailable, continue statically and make that constraint explicit.
 
 ## Additional Resources
 
@@ -153,7 +184,7 @@ wasm2wat main.wasm -o main.wat    # Binary → text
 wat2wasm main.wat -o patched.wasm # Text → binary
 ```
 
-**WASM game patching (Tac Tic Toe, Pragyan 2026):** If proof generation is independent of move quality, patch minimax (flip `i64.lt_s` → `i64.gt_s`, change bestScore sign) to make AI play badly while proofs remain valid. Invoke `/ctf-misc` for full game patching patterns (games-and-vms).
+**WASM game patching (Tac Tic Toe, Pragyan 2026):** If proof generation is independent of move quality, patch minimax (flip `i64.lt_s` → `i64.gt_s`, change bestScore sign) to make AI play badly while proofs remain valid. See `ctf-misc`, especially `games-and-vms.md`, for the fuller game patching patterns.
 
 ### Android APK
 ```bash

@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Forensics"
+  short_description: "Forensics CTF triage and recovery workflows"
+  default_prompt: "Use $ctf-forensics to inspect the real evidence first, recover the relevant artifacts, and pivot only when the evidence clearly crosses categories."
+policy:
+  allow_implicit_invocation: true

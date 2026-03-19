@@ -1,12 +1,8 @@
 # ctf-skills
 
-[Agent Skills](https://agentskills.io) for solving CTF challenges — web exploitation, binary pwn, crypto, reverse engineering, forensics, OSINT, and more. Works with any tool that supports the Agent Skills spec, including [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
+Codex-compatible skills for solving CTF challenges: web exploitation, binary pwn, crypto, reverse engineering, forensics, OSINT, malware analysis, and cross-category orchestration.
 
-## Installation
-
-```bash
-npx skills add ljagiello/ctf-skills
-```
+Each top-level directory is a standalone skill with a `SKILL.md`, Codex UI metadata, and supporting reference material. Keep the directories intact so the linked markdown references remain adjacent to each skill.
 
 ## Skills
 
@@ -22,13 +18,39 @@ npx skills add ljagiello/ctf-skills
 | **ctf-misc** | 8 | Pyjails, bash jails, encodings, RF/SDR, DNS exploitation, Unicode stego, floating-point tricks, game theory, commitment schemes, WASM, K8s, custom assembly sandbox escape, ML weight perturbation negation, cookie checkpoint, Flask cookie leakage, WebSocket game manipulation, Whitespace esolang, Docker group privesc, LoRA adapter weight merging, De Bruijn sequence, Brainfuck instrumentation, WASM linear memory manipulation, quine context detection, repunit decomposition, indexed directory QR reassembly, multi-stage URL encoding chains, neural network encoder collision, sudo wildcard fnmatch injection, crafted pcap sudoers.d, monit process injection, Apache -d override, backup cronjob SUID, PostgreSQL COPY TO PROGRAM, PostgreSQL backup credential extraction, NFS share exploitation, SSH Unix socket tunneling, PaperCut Print Deploy privesc, Squid proxy pivoting, Zabbix admin password reset, WinSSHTerm credential decryption |
 | **solve-challenge** | 0 | Orchestrator skill — analyzes challenge and delegates to category skills |
 
-## Usage
+## Recommended Codex Workflow
 
-Skills are loaded automatically based on context. You can also invoke the orchestrator directly:
+- Use a category skill directly when the evidence clearly points to one domain.
+- Use `solve-challenge` when the challenge is unknown at the start or clearly spans multiple categories.
+- Start from the real artifacts: source code, binaries, packets, dumps, requests, responses, metadata, and packaging.
+- Prefer shell-first and source-first analysis over remembered patterns or challenge summaries.
+- Keep the first pass narrow. Widen to a second skill only when the evidence shows a concrete cross-category link.
+- Keep an exhaustive ledger of plausible weaknesses and validate the simplest PoCs first before committing to the most complex path.
 
-```text
-/solve-challenge <challenge description or URL>
-```
+## Apple Silicon Workflow
+
+- On Apple Silicon macOS, identify binary format and architecture early with `file`, `otool`, `lipo`, headers, and related tooling.
+- For x86 or Linux ELF targets, prefer IDA-first static analysis before attempting execution.
+- If the agent is on macOS, inspect `~/Documents/qemu` for existing VM images and snapshots before creating new ones.
+- Use QEMU-based execution when runtime behavior is necessary:
+  - `qemu-user` for simple foreign Linux userland targets
+  - fuller virtualized environments when libc, kernel, or environment fidelity matters
+  - `virtme-ng` for kernel and VM-oriented Linux testing when available
+- Keep QEMU sessions headless and interact through serial, SSH, monitor sockets, or other non-GUI channels.
+- Treat Rosetta as unrelated to Linux ELF execution.
+
+## Recommended MCP Stack
+
+- Mandatory: [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp)
+- Optional debugger support: [MCP Server GDB](https://github.com/pansila/mcp_server_gdb)
+- Optional web support:
+  - [Playwright MCP](https://github.com/microsoft/playwright-mcp)
+  - [PortSwigger Burp MCP Server](https://github.com/PortSwigger/mcp-server)
+- Optional forensics and malware support:
+  - [Wireshark MCP](https://github.com/sarthaksiddha/wireshark-mcp)
+  - [Volatility MCP Server](https://github.com/bornpresident/Volatility-MCP-Server)
+
+Scan for available MCP servers at the start of a solve, but do not block on them. Fall back immediately to shell tooling and direct artifact inspection if the relevant MCP is not present.
 
 ## License
 

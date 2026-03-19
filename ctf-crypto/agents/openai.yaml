@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Crypto"
+  short_description: "Crypto CTF attacks and solver workflows"
+  default_prompt: "Use $ctf-crypto to solve this crypto challenge from the real artifacts first and pivot only if the evidence crosses categories."
+policy:
+  allow_implicit_invocation: true

@@ -1,16 +1,47 @@
 ---
 name: ctf-pwn
-description: Provides binary exploitation (pwn) techniques for CTF challenges. Use when exploiting buffer overflows, format strings, heap vulnerabilities (House of Orange, Spirit, Lore, Apple 2, Einherjar, tcache stashing unlink), race conditions, kernel bugs, ROP chains, ret2libc, ret2dlresolve, shellcode, GOT overwrite, use-after-free, seccomp bypass, FSOP, stack pivot, sandbox escape, Windows SEH overwrite, VirtualAlloc ROP, SeDebugPrivilege escalation, or Linux kernel exploitation (modprobe_path, tty_struct, userfaultfd, KASLR bypass, SLUB heap spray).
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Binary exploitation techniques for CTF challenges. Use when exploiting buffer overflows, format strings, heap vulnerabilities, race conditions, kernel bugs, ROP chains, ret2libc, ret2dlresolve, shellcode, GOT overwrites, use-after-free, seccomp bypasses, FSOP, stack pivots, sandbox escapes, Windows SEH overwrite paths, VirtualAlloc ROP, SeDebugPrivilege escalation, or Linux kernel exploitation.
 ---
 
 # CTF Binary Exploitation (Pwn)
 
 Quick reference for binary exploitation (pwn) CTF challenges. Each technique has a one-liner here; see supporting files for full details.
+
+## Operating Mode
+
+- If the challenge evidence points to memory corruption, exploitation, a crashable service, or a kernel bug, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the pwn-native checks here before pulling in other domains: protections, bug class, primitive quality, ABI assumptions, gadget inventory, and exploitability constraints.
+- Break out only when the evidence shows a second domain, such as reverse engineering needed to recover logic or crypto needed to break a protocol around the bug.
+- Common pivots: `ctf-reverse` for recovered logic or custom VMs, `ctf-misc` for jail and sandbox constraints, and `ctf-crypto` when the exploit path depends on signatures or protocol misuse.
+
+## Evidence-First Workflow
+
+- Start from the real target: binary, libc, loader, service transcript, crash artifact, source code, seccomp policy, and deployment details.
+- Prefer shell-first inspection with `file`, `checksec`, `strings`, `xxd`, `readelf`, `objdump`, `otool`, `lipo`, `ROPgadget`, `gdb`, `lldb`, and small harness scripts.
+- Read the actual source code or disassemble the real binary before deciding on a bug class or exploit chain.
+- Use challenge text as a hint, not as a substitute for the actual calling convention, memory layout, or mitigation state.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and prefer IDA Pro MCP first for binary triage, decompilation, xrefs, type recovery, and patch planning.
+- MCP Server GDB is useful when available for debugger-backed inspection, but it is optional.
+- Do not block on missing MCPs; fall back immediately to shell tools, direct disassembly, and raw binary inspection.
+
+## Exhaustive Checks and Simple PoCs
+
+- Maintain an exhaustive list of plausible bug classes and exploit paths suggested by the evidence, even after one looks promising.
+- Prefer simple confirming PoCs first: controlled crash, offset recovery, leak proof, primitive confirmation, and mitigation-aware smoke tests.
+- Revisit the list whenever new source, new crash behavior, or new binary context changes the attack surface.
+- Do not stop after finding one exploitable primitive if other low-cost checks could reveal an easier path.
+
+## Apple Silicon Notes
+
+- On Apple Silicon macOS, identify Mach-O vs ELF vs PE and x86, x86-64, arm64, or other architectures before attempting execution.
+- For x86 or Linux ELF targets, prefer IDA-driven static analysis first and do not assume local native execution is viable.
+- If the host is macOS, inspect `~/Documents/qemu` before building a new VM and prefer reusing existing images or snapshots.
+- Use `qemu-user` for simple foreign Linux userland execution, and prefer fuller virtualized environments or the remote challenge service when libc, kernel, or environment fidelity matters.
+- Keep QEMU sessions headless and drive them through serial, SSH, monitor sockets, or other non-GUI channels.
+- Rosetta does not solve Linux ELF execution. If faithful execution is not available, continue with static exploit planning instead of stalling.
 
 ## Additional Resources
 

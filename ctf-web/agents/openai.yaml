@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Web"
+  short_description: "Web CTF exploitation and recon workflows"
+  default_prompt: "Use $ctf-web to inspect the real requests, responses, and source first, keep an exhaustive list of plausible vulnerabilities, and confirm the simplest PoCs before widening."
+policy:
+  allow_implicit_invocation: true

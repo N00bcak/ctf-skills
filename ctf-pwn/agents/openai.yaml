@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Pwn"
+  short_description: "Pwn CTF exploitation and triage workflows"
+  default_prompt: "Use $ctf-pwn to triage the real target first, keep an exhaustive list of plausible exploit paths, prefer IDA-driven static analysis on foreign binaries, and confirm simple PoCs early."
+policy:
+  allow_implicit_invocation: true

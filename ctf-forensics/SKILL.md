@@ -1,16 +1,31 @@
 ---
 name: ctf-forensics
-description: Provides digital forensics and signal analysis techniques for CTF challenges. Use when analyzing disk images, memory dumps, event logs, network captures, cryptocurrency transactions, steganography, PDF analysis, Windows registry, Volatility, PCAP, Docker images, coredumps, side-channel power traces, DTMF audio spectrograms, packet timing analysis, or recovering deleted files and credentials.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Digital forensics and signal analysis techniques for CTF challenges. Use when analyzing disk images, memory dumps, event logs, network captures, cryptocurrency traces, steganography, PDF analysis, Windows registry artifacts, Volatility data, PCAPs, Docker images, coredumps, side-channel power traces, DTMF audio spectrograms, packet timing channels, or recovering deleted files and credentials.
 ---
 
 # CTF Forensics & Blockchain
 
 Quick reference for forensics CTF challenges. Each technique has a one-liner here; see supporting files for full details.
+
+## Operating Mode
+
+- If the challenge evidence is primarily files, captures, dumps, images, audio, or timelines, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the artifact-specific checks here before pivoting: metadata extraction, carving, protocol reconstruction, memory triage, stego checks, and timeline reconstruction.
+- Break out only when the evidence points to a second domain, such as crypto needed to decrypt an artifact, malware tradecraft inside the dump, or OSINT needed to identify recovered data.
+- Common pivots: `ctf-crypto` for encrypted payloads, `ctf-malware` for implants and C2 behavior, and `ctf-osint` for attribution or public-source follow-up.
+
+## Evidence-First Workflow
+
+- Start from the real artifacts: image headers, packet timings, filesystem metadata, registry hives, memory plugins, audio spectrograms, and carved files.
+- Prefer shell-first inspection with `file`, `exiftool`, `binwalk`, `strings`, `xxd`, `tshark`, `vol3`, `fls`, `icat`, `mount`, and small parsing scripts.
+- Read the raw evidence directly whenever available instead of relying on challenge summaries or assumed tool output.
+- Validate every interpretation against bytes on disk, packet fields, timestamps, or recovered object metadata.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and prefer packet, memory, or file-analysis servers when they speed up structured inspection.
+- Wireshark MCP and Volatility MCP are especially useful when available, but they are optional.
+- Do not block on missing MCPs; fall back immediately to shell tooling and the raw evidence.
 
 ## Additional Resources
 

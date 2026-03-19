@@ -1,16 +1,31 @@
 ---
 name: ctf-osint
-description: Provides open source intelligence techniques for CTF challenges. Use when gathering information from public sources, social media, geolocation, DNS records, username enumeration, reverse image search, Google dorking, Wayback Machine, Tor relays, FEC filings, or identifying unknown data like hashes and coordinates.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for OSINT lookups.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Open source intelligence techniques for CTF challenges. Use when gathering information from public sources, social media, geolocation clues, DNS records, username enumeration, reverse image search, Google dorking, archive lookups, Tor relays, FEC filings, or identifying unknown data such as hashes and coordinates.
 ---
 
 # CTF OSINT
 
 Quick reference for OSINT CTF challenges. Each technique has a one-liner here; see supporting files for full details.
+
+## Operating Mode
+
+- If the challenge is primarily about public information, account history, geolocation, domain records, or media attribution, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the public-source checks here before pivoting: archive lookups, image search, map correlation, username enumeration, and DNS research.
+- Break out only when the evidence shows a second domain, such as stego in recovered media, malware in a downloaded artifact, or crypto hidden in a token or blob.
+- Common pivots: `ctf-forensics` for media or metadata extraction, `ctf-web` for live web applications, and `ctf-misc` for Unicode or encoding-based hiding.
+
+## Evidence-First Workflow
+
+- Start from the real public artifacts: usernames, post IDs, timestamps, images, EXIF data, domains, certificates, coordinates, and archived pages.
+- Prefer shell-first inspection with `curl`, `jq`, `dig`, `whois`, `exiftool`, `file`, and careful note-taking over memory or guesses.
+- Read the actual page source, API output, image crop, or DNS answer before choosing a lead.
+- Validate every claim against a concrete public artifact, timestamp, coordinate, or archived record.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and use browser, search, archive, or map tooling if present.
+- Do not block on missing MCPs; OSINT still works with shell tools, direct URLs, and manual verification.
+- Cross-check MCP output against the actual page, archive result, image region, or DNS data.
 
 ## Additional Resources
 

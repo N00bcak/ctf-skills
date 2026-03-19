@@ -1,16 +1,38 @@
 ---
 name: ctf-web
-description: Provides web exploitation techniques for CTF challenges. Use when solving web security challenges involving XSS, SQLi, SSTI, SSRF, CSRF, XXE, file upload bypasses, JWT attacks, prototype pollution, path traversal, command injection, LaTeX injection, request smuggling, DOM clobbering, Web3/blockchain, authentication bypass, SAML exploitation, OAuth/OIDC, open redirect chains, subdomain takeover, or CI/CD credential theft.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Web exploitation techniques for CTF challenges. Use when solving web security problems involving XSS, SQLi, SSTI, SSRF, CSRF, XXE, file upload bypasses, JWT attacks, prototype pollution, path traversal, command injection, LaTeX injection, request smuggling, DOM clobbering, Web3 or blockchain logic, authentication bypass, SAML exploitation, OAuth or OIDC, open redirect chains, subdomain takeover, or CI and CD credential theft.
 ---
 
 # CTF Web Exploitation
 
 Quick reference for web CTF challenges. Each technique has a one-liner here; see supporting files for full details with payloads and code.
+
+## Operating Mode
+
+- If the challenge evidence points to an HTTP service, browser flow, API, SPA, or auth workflow, stay inside this skill first and treat it as the fixed toolkit for the first pass.
+- Use the web-native checks here before pulling in other domains: route discovery, request and response diffing, source review, auth state review, and injection testing.
+- Break out only when the evidence directly points to a second domain, such as JWT or MAC cryptography, WASM or native client reversing, or forensics artifacts delivered through the web app.
+- Common pivots: `ctf-crypto` for signatures and tokens, `ctf-reverse` for WASM or native clients, and `ctf-forensics` for recovered files and captures.
+
+## Evidence-First Workflow
+
+- Start from the real application artifacts: requests, responses, headers, cookies, source code, bundled JavaScript, templates, and any downloaded files.
+- Prefer shell-first inspection with `curl`, browser devtools, `jq`, `rg`, `strings`, `file`, and direct source review before relying on remembered payloads.
+- Read the true client and server logic whenever available, including hidden fields, API routes, middleware, auth checks, and serialization rules.
+- Use challenge text as a hint, not as a substitute for the actual request flow or code paths.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and prefer Playwright MCP or Burp MCP when they materially speed up browser automation, request capture, or auth-flow tracing.
+- Do not block on missing MCPs; fall back immediately to `curl`, direct HTTP inspection, browser tooling, and source review.
+- Cross-check MCP output against the actual requests, responses, source code, and browser state.
+
+## Exhaustive Checks and Simple PoCs
+
+- Maintain an exhaustive list of plausible vulnerabilities suggested by the evidence, even after one promising path appears.
+- Prefer simple PoCs first: a minimal request, replay, modified cookie, reflected payload, or one-step auth bypass that quickly proves or kills a hypothesis.
+- Revisit the list whenever new routes, parameters, source files, headers, or client-side logic appear.
+- Do not stop after the first confirmed issue if other low-effort checks still remain untested.
 
 ## Additional Resources
 

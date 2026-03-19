@@ -1,0 +1,6 @@
+interface:
+  display_name: "CTF Reverse"
+  short_description: "Reverse engineering CTF workflows"
+  default_prompt: "Use $ctf-reverse to inspect the real binary or bytecode first, keep an exhaustive list of plausible bypasses or weaknesses, prefer IDA Pro MCP on foreign binaries, and validate simple PoCs early."
+policy:
+  allow_implicit_invocation: true

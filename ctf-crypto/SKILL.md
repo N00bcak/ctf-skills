@@ -1,16 +1,31 @@
 ---
 name: ctf-crypto
-description: Provides cryptography attack techniques for CTF challenges. Use when attacking encryption, hashing, signatures, ZKP, PRNG, or mathematical crypto problems involving RSA, AES, ECC, lattices, LWE, CVP, number theory, Coppersmith, Pollard, Wiener, padding oracle, GCM, key derivation, or stream/block cipher weaknesses.
-license: MIT
-compatibility: Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.
-allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
-metadata:
-  user-invocable: "false"
+description: Cryptography attack techniques for CTF challenges. Use when the evidence points to encryption, hashing, signatures, ZKP, PRNG, or mathematical crypto problems involving RSA, AES, ECC, lattices, LWE, CVP, number theory, Coppersmith, Pollard, Wiener, padding oracles, GCM, key derivation, or stream and block cipher weaknesses.
 ---
 
 # CTF Cryptography
 
 Quick reference for crypto CTF challenges. Each technique has a one-liner here; see supporting files for full details with code.
+
+## Operating Mode
+
+- If the artifacts, protocol, or challenge text clearly point to cryptography, stay inside this skill first and treat it as the fixed working set for the first pass.
+- Use the quick wins, oracle checks, algebra checks, and known attack families here before pulling in other categories.
+- Break out only when there is direct evidence of a second domain, such as a web endpoint, a binary that hides the primitive, or a forensics artifact carrying encrypted data.
+- Common pivots: `ctf-web` for JWT or signing endpoints, `ctf-reverse` for bespoke primitives hidden in binaries, and `ctf-forensics` for encrypted blobs, traces, or captured sessions.
+
+## Evidence-First Workflow
+
+- Start from the real artifacts: ciphertexts, keys, source code, challenge scripts, transcripts, captured requests, solver code, and server behavior.
+- Prefer shell-first inspection with `rg`, `file`, `strings`, `xxd`, `python3`, SageMath, Z3, `openssl`, and small reproducible scripts over guessing from challenge text alone.
+- Read the true implementation whenever available, including the exact oracle, nonce handling, padding checks, and serialization logic.
+- Use challenge text as a hint, not as the ground truth. Re-derive the math or protocol from the artifacts before choosing an attack.
+
+## MCP Discovery
+
+- At the start of a solve, inventory available MCP servers and use any math, symbolic, notebook, or code-execution servers that materially help this challenge.
+- Do not block on missing MCPs; fall back immediately to shell tools, Sage/Python scripts, and direct artifact inspection.
+- Cross-check any MCP output against the real equations, transcripts, ciphertexts, or source code.
 
 ## Additional Resources
 
